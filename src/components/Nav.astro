@@ -9,7 +9,7 @@ const t = ui[lang];
 const home = getRelativeLocaleUrl(lang);
 ---
 <nav class="nav">
-  <a class="brand" href={home}><img src="/logo.svg" alt="Completo Games" height="52" /></a>
+  <a class="brand" href={home}><img src={import.meta.env.BASE_URL.replace(/\/$/, '') + '/logo.svg'} alt="Completo Games" height="52" /></a>
   <div class="links">
     <a href={`${home}#game`}>{t.nav.game}</a>
     <a href={`${home}#team`}>{t.nav.team}</a>
