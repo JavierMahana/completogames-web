@@ -1,0 +1,9 @@
+---
+import { ui } from '../i18n/ui.js';
+const t = ui[Astro.currentLocale ?? 'es'];
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <p>© {year} Completo Games</p>
+  <p>{t.footer}</p>
+</footer>

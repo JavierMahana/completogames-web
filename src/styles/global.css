@@ -1,0 +1,90 @@
+:root {
+  --bun: #ec9239;
+  --mustard: #f7e27a;
+  --lettuce: #6da536;
+  --sausage: #d25c5c;
+  --ink: #1d1f1b;
+  --cream: #fffaf0;
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { font-family: 'Bricolage Grotesque', system-ui, sans-serif; background: var(--cream); color: var(--ink); line-height: 1.6; }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+.nav, section, .footer { padding-inline: max(1.25rem, (100% - 60rem) / 2); }
+.nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1rem; background: #fff; border-bottom: 4px solid var(--ink); }
+.brand { display: flex; align-items: center; gap: .6rem; font-weight: 800; text-decoration: none; }
+.links { display: flex; align-items: center; gap: 1.25rem; }
+.lang { border: 2px solid currentColor; border-radius: 99px; padding: .1rem .8rem; text-decoration: none; }
+
+section { padding-block: 4rem; }
+h1 { font-size: clamp(3rem, 12vw, 7rem); line-height: .95; font-weight: 800; margin-bottom: 1.5rem; }
+h2 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; margin-bottom: 1rem; }
+p { max-width: 36rem; }
+.hero { background: var(--bun); }
+.game { background: var(--cream); }
+.pitch { font-size: 1.3rem; }
+.art { display: block; width: 100%; height: auto; aspect-ratio: 10 / 7; object-fit: cover; margin-block: 2rem; border: 4px solid var(--ink); border-radius: 1.5rem; }
+h3 { line-height: 1.2; margin-bottom: .4rem; }
+.rules, .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem; }
+.rules > div { padding: 1.25rem; border: 3px solid var(--ink); border-radius: 1rem; background: var(--mustard); }
+.rules > div:last-child { background: var(--sausage); }
+.features > div { border-top: 6px solid var(--lettuce); padding-top: .75rem; }
+dl > div { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; padding-block: .6rem; border-bottom: 1px solid #1d1f1b33; }
+dt { font-weight: 800; }
+.team { background: var(--mustard); }
+.team ul { list-style: none; padding: 0; margin-top: 2rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 1.5rem; }
+.team li { display: flex; flex-direction: column; gap: .25rem; padding: .75rem; background: var(--cream); border: 3px solid var(--ink); border-radius: 1rem; line-height: 1.3; }
+.team img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: .5rem; margin-bottom: .5rem; }
+.footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; padding-block: 2rem; background: var(--ink); color: var(--cream); }
+.footer { border-top: 6px solid var(--bun); }
+
+/* Color */
+.nav { background: var(--cream); }
+.brand img { height: 52px; width: auto; }
+.game { background: var(--lettuce); }
+.game dl { background: var(--cream); border: 3px solid var(--ink); border-radius: 1rem; padding: .5rem 1.25rem; }
+.features > div { background: var(--cream); border: 3px solid var(--ink); border-top: 10px solid var(--sausage); border-radius: 1rem; padding: 1rem; }
+
+/* Hover and keyboard effects */
+.links a, .brand img, .team li, .features > div, .rules > div, .art { transition: transform .2s, box-shadow .2s, background-color .2s; }
+.links a { text-decoration: none; padding: .2rem .7rem; border-radius: 99px; }
+.links a:hover, .links a:focus-visible { background: var(--mustard); transform: translateY(-2px); }
+.brand:hover img { transform: rotate(-4deg) scale(1.05); }
+.team li:hover { transform: translateY(-6px) rotate(-1.5deg); box-shadow: 6px 8px 0 var(--ink); }
+.features > div:hover, .rules > div:hover { transform: translateY(-4px); box-shadow: 5px 6px 0 var(--ink); }
+.art:hover { transform: scale(1.02); box-shadow: 8px 10px 0 var(--ink); }
+@media (prefers-reduced-motion: reduce) { *, *:hover { transition: none !important; transform: none !important; } }
+
+/* Punchy title */
+h1 {
+  color: var(--mustard);
+  -webkit-text-stroke: .16em var(--ink);
+  paint-order: stroke fill; /* keeps the outline behind the letters */
+  text-shadow: .07em .09em 0 var(--ink);
+  letter-spacing: .02em;
+  transform: rotate(-2deg);
+}
+.hero p { font-size: 1.3rem; font-weight: 800; }
+
+/* Game section background: change the file name here to use your own image */
+.game {
+  background:
+    linear-gradient(#1d1f1b99, #1d1f1b99),
+    url('/game-bg.svg') center / cover,
+    var(--lettuce);
+}
+.game > h2, .game > .pitch {
+  color: var(--cream);
+  text-shadow: 2px 3px 0 var(--ink);
+}
+
+/* Discord call to action */
+.discord { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; padding-block: 2.5rem; background: #5865f2; color: #fff; border-block: 4px solid var(--ink); }
+.discord div { flex: 1 1 16rem; }
+.discord h2 { margin-bottom: .25rem; }
+.button { padding: .8rem 1.5rem; background: var(--mustard); color: var(--ink); font-weight: 800; text-decoration: none; border: 3px solid var(--ink); border-radius: 99px; box-shadow: 4px 5px 0 var(--ink); transition: transform .2s, box-shadow .2s; }
+.button:hover { transform: translateY(-3px); box-shadow: 6px 8px 0 var(--ink); }
+.button:focus-visible { outline-color: #fff; }

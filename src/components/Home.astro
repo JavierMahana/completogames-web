@@ -1,0 +1,45 @@
+---
+import { ui } from '../i18n/ui.js';
+import { team } from '../i18n/team.js';
+import { DISCORD_URL } from '../i18n/links.js';
+
+const lang = Astro.currentLocale ?? 'es';
+const t = ui[lang];
+---
+<section class="hero">
+  <h1>Completo Games</h1>
+  <p>{t.heroText}</p>
+</section>
+
+<section class="discord">
+  <img src="/discord.png" alt="" width="80" height="80" />
+  <div>
+    <h2>{t.discord.title}</h2>
+    <p>{t.discord.text}</p>
+  </div>
+  <a class="button" href={DISCORD_URL} target="_blank" rel="noopener noreferrer">{t.discord.button}</a>
+</section>
+
+<section class="game" id="game">
+  <h2>Man Overboard!</h2>
+  <p class="pitch">{t.game.pitch}</p>
+  <img class="art" src="/man-overboard.webp" alt={t.game.alt} width="1000" height="700" />
+  <div class="rules">
+    {[t.game.goal, t.game.lose].map(([title, text]) => (<div><h3>{title}</h3><p>{text}</p></div>))}
+  </div>
+  <div class="features">
+    {t.game.features.map(([title, text]) => (<div><h3>{title}</h3><p>{text}</p></div>))}
+  </div>
+  <dl>
+    {t.game.facts.map(([term, value]) => (<div><dt>{term}</dt><dd>{value}</dd></div>))}
+  </dl>
+</section>
+
+<section class="team" id="team">
+  <h2>{t.teamTitle}</h2>
+  <ul>
+    {team.map((person) => (
+      <li><img src={person.photo} alt={person.name} width="400" height="400" loading="lazy" /><strong>{person.name}</strong><span>{person[lang]}</span></li>
+    ))}
+  </ul>
+</section>

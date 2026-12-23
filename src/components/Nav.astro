@@ -1,0 +1,19 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { ui } from '../i18n/ui.js';
+import { DISCORD_URL } from '../i18n/links.js';
+
+const lang = Astro.currentLocale ?? 'es';
+const other = lang === 'es' ? 'en' : 'es';
+const t = ui[lang];
+const home = getRelativeLocaleUrl(lang);
+---
+<nav class="nav">
+  <a class="brand" href={home}><img src="/logo.svg" alt="Completo Games" height="52" /></a>
+  <div class="links">
+    <a href={`${home}#game`}>{t.nav.game}</a>
+    <a href={`${home}#team`}>{t.nav.team}</a>
+    <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer">Discord</a>
+    <a class="lang" href={getRelativeLocaleUrl(other)} lang={other}>{t.switch}</a>
+  </div>
+</nav>
